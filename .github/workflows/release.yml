@@ -144,8 +144,14 @@ jobs:
           echo "=== 包内条目数 ==="
           unzip -Z1 "$ZIP" | wc -l
           echo "=== 关键条目存在性 ==="
-          for e in module.prop customize.sh service.sh post-fs-data.sh uninstall.sh; do
-            unzip -Z1 "$ZIP" | grep -qxF "$e" && echo "OK $e" || { echo "::error::包内缺 $e"; exit 1; }
+          # 清单以 module/ 目录为准（DevMask 没有 post-fs-data.sh，那是 HideSU 的结构）
+          listing="$(unzip -Z1 "$ZIP")"
+          for e in module.prop customize.sh service.sh uninstall.sh config.toml server.default.toml \
+                   META-INF/com/google/android/update-binary; do
+            if grep -qxF "$e" <<< "$listing"; then echo "OK $e"; else echo "::error::包内缺 $e"; exit 1; fi
+          done
+          for d in webroot/ zygisk/; do
+            if grep -qE "^$d" <<< "$listing"; then echo "OK $d"; else echo "::error::包内缺目录 $d"; exit 1; fi
           done
 
       - name: 上传 artifact
