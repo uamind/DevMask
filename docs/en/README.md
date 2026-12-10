@@ -46,7 +46,7 @@ Ten apps on one phone can be linked through model, Build fingerprint, properties
 
 1. **Device WebUI** — open it from your root manager, configure templates and apps, enable external access for LAN use
 2. **Manager / Relay** — manage every device from one place: unified models, proxy pool, bulk apply
-3. **AI / scripts** — device /api/v1 and manager /relay/api/v1, both HTTP + Bearer; see [API.md](API.md) and [manager/docs/API.md](../../manager/docs/API.md)
+3. **AI / scripts** — device /api/v1 and manager /relay/api/v1, both HTTP + Bearer; see [API.md](../API.md) and [manager/docs/API.md](../../manager/docs/API.md)
 
 ## Quick start
 
@@ -69,7 +69,7 @@ Config lives at /data/adb/devmask/config/config.toml — see [CONFIG.md](CONFIG.
 
 - [Configuration](CONFIG.md) · [Service & API](SERVER.md) · [API contract](API.md)
 - Manager: [API](../../manager/docs/API.md) · [Architecture](../../manager/docs/ARCH.md) · [Runbook](../../manager/docs/RUN.md)
-- Project migration and branding: [repo-migration.md](plans/repo-migration.md) (repository / template source / release channel)
+- Project migration and branding: [repo-migration.md](../plans/repo-migration.md) (repository / template source / release channel)
 
 ## Credits
 
