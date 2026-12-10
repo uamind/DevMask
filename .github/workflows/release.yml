@@ -54,8 +54,9 @@ jobs:
             TAG="v$VER"
             IS_TAG=false
           fi
-          if [[ ! "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::版本号必须是 major.minor.patch，实际 '$VER'"
+          # 允许 semver 预发布后缀（0.0.0-dev），但主干必须是 major.minor.patch
+          if [[ ! "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::版本号必须是 major.minor.patch 或 major.minor.patch-<suffix>，实际 '$VER'"
             exit 1
           fi
 
@@ -217,5 +218,8 @@ jobs:
             echo "| tag | ${{ steps.ver.outputs.tag }} |"
             echo "| versionCode | ${{ steps.ver.outputs.code }} |"
             echo "| 是否发版 | ${{ steps.ver.outputs.is_tag }} |"
-            [ -f "${{ steps.ver.outputs.zip }}" ] && echo "| 包大小 | $(du -h "${{ steps.ver.outputs.zip }}" | cut -f1) |"
+            zip="${{ steps.ver.outputs.zip }}"
+            if [ -n "$zip" ] && [ -f "$zip" ]; then
+              echo "| 包大小 | $(du -h "$zip" | cut -f1) |"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
