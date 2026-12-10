@@ -16,3 +16,6 @@ __pycache__/
 # Egress 探针 APK 的中间产物（由 fixtures/probe-app/build.sh 重新生成）
 docs/design/egress/fixtures/probe-app/build/
 docs/design/egress/fixtures/probe-app/*.idsig
+# 本机 JVM 崩溃日志与本地探针工程（不属于仓库内容）
+hs_err_pid*.log
+probe-app/
